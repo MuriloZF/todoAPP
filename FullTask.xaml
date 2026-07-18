@@ -1,0 +1,63 @@
+﻿<phone:PhoneApplicationPage 
+    x:Class="Todo.FullTask"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:phone="clr-namespace:Microsoft.Phone.Controls;assembly=Microsoft.Phone"
+    xmlns:shell="clr-namespace:Microsoft.Phone.Shell;assembly=Microsoft.Phone"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    FontFamily="{StaticResource PhoneFontFamilyNormal}"
+    FontSize="{StaticResource PhoneFontSizeNormal}"
+    Foreground="{StaticResource PhoneForegroundBrush}"
+    SupportedOrientations="Portrait" Orientation="Portrait"
+    mc:Ignorable="d" d:DesignHeight="696" d:DesignWidth="480"
+    shell:SystemTray.IsVisible="True">
+
+    <!--LayoutRoot is the root grid where all page content is placed-->
+    <Grid x:Name="LayoutRoot" Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!--TitlePanel contains the name of the application and page title-->
+        <StackPanel x:Name="TitlePanel" Grid.Row="0" Margin="12,17,0,28">
+            <TextBlock x:Name="PageTitle" Text="Task" Margin="9,-7,0,0" Style="{StaticResource PhoneTextTitle2Style}"/>
+        </StackPanel>
+
+        <!--ContentPanel - place additional content here-->
+        <Grid x:Name="ContentPanel" Grid.Row="1" Margin="12,0,12,0">
+            <StackPanel  Margin="12,17,0,28">
+                <StackPanel Orientation="Horizontal" Margin="0,17,0,0">
+                    <Image x:Name="Task_Icon" Source="{Binding Type}" Width="80" Height="80"/>
+                    <TextBlock x:Name="Task_Name" Text="{Binding Name}" Style="{StaticResource PhoneTextTitle2Style}" Margin="12"/>
+                </StackPanel>
+                
+                <StackPanel Margin="0, 17, 0, 0">
+                    <TextBlock FontSize="25" Text="Description:" Style="{StaticResource PhoneTextNormalStyle}"/>
+                    <TextBlock x:Name="Task_Description" FontSize="25" Text="{Binding Description}" Style="{StaticResource PhoneTextNormalStyle}"/>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Margin="0, 17, 0, 0">
+                    <Image Source="/Icons/TaskIcons/level-up.png" Width="40" Height="40"/>
+                    <TextBlock Text="XP:" Style="{StaticResource PhoneTextNormalStyle}"/>
+                    <TextBlock x:Name="Task_XP" Text="{Binding XP}" Style="{StaticResource PhoneTextNormalStyle}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,17,0,0">
+                    <Image Source="/Icons/TaskIcons/coin.png" Width="40" Height="40"/>
+                    <TextBlock x:Name="Task_Gold" Text="{Binding Gold}" Style="{StaticResource PhoneTextTitle2Style}" Margin="12"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+ 
+    <!--ApplicationBar-->
+    <phone:PhoneApplicationPage.ApplicationBar>
+        <shell:ApplicationBar IsVisible="True" IsMenuEnabled="False">
+            <shell:ApplicationBarIconButton x:Name="Complete_Task" IconUri="/Icons/appbar.check.rest.png" Text="Complete" Click="Complete_Task_Click"/>
+            <shell:ApplicationBarIconButton x:Name="Remve_task" IconUri="/Icons/appbar.delete.rest.png" Text="Delete" Click="Remve_task_Click"/>
+            <shell:ApplicationBarIconButton x:Name="Cancel_BUtton" IconUri="/Icons/appbar.cancel.rest.png" Text="Cancel" Click="Cancel_BUtton_Click"/>
+        </shell:ApplicationBar>
+    </phone:PhoneApplicationPage.ApplicationBar>
+
+</phone:PhoneApplicationPage>
